@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Legal Intake Assistant</title>
+  <link rel="stylesheet" href="chat.css" />
+</head>
+<body>
+  <div class="widget">
+    <div class="head">
+      <div class="avatar">⚖️</div>
+      <div class="head-meta">
+        <strong>Legal Intake Assistant</strong>
+        <span class="status" id="status"><i></i>online</span>
+      </div>
+    </div>
+    <div class="log" id="log"></div>
+    <div class="handoff" id="handoff" hidden>
+      <span class="spin"></span> Connecting you with a specialist…
+    </div>
+    <form id="composer">
+      <input id="msg" placeholder="Type your message…" autocomplete="off" required />
+      <button type="submit" aria-label="Send">➤</button>
+    </form>
+  </div>
+  <script src="chat.js"></script>
+</body>
+</html>
