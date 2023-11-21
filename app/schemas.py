@@ -18,3 +18,12 @@ class BotReply(BaseModel):
     handoff: bool = False
     queue: Optional[str] = None
     collected: Lead = Lead()
+
+
+class NoteRequest(BaseModel):
+    text: str
+    author: str = "operator"
+
+
+class ResolveRequest(BaseModel):
+    operator: Optional[str] = None
