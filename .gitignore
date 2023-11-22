@@ -7,3 +7,7 @@ dist/
 build/
 .DS_Store
 *.log
+data/
+*.db
+*.db-wal
+*.db-shm
