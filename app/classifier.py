@@ -1,20 +1,25 @@
 import re
 
-URGENT = re.compile(r"urgent|asap|today|emergency|deadline|court date", re.I)
-HIGH_VALUE = re.compile(r"payment|invoice|contract|settlement|retainer|sign", re.I)
-
-MATTERS = {
-    "family": re.compile(r"divorce|custody|child|marriage", re.I),
-    "immigration": re.compile(r"visa|immigration|green card|asylum", re.I),
-    "property": re.compile(r"property|tenant|landlord|lease|real estate", re.I),
-    "employment": re.compile(r"fired|dismissal|wrongful|workplace|harassment", re.I),
-}
+from .settings import DEFAULTS, Settings
 
 
-def classify(text: str) -> dict:
-    matter = next((k for k, rx in MATTERS.items() if rx.search(text or "")), "general")
+def _any(keywords: list[str], text: str) -> bool:
+    return any(re.search(re.escape(k), text, re.I) for k in keywords)
+
+
+def classify(text: str, settings: Settings | None = None) -> dict:
+    """Tag a message with matter / urgency / value.
+
+    Rules come from `settings` when provided (the live, editable config); the
+    no-arg form uses built-in defaults so it stays hermetic for tests.
+    """
+    s = settings or DEFAULTS
+    text = text or ""
+    matter = next(
+        (name for name, kws in s.matters.items() if _any(kws, text)), "general"
+    )
     return {
         "matter": matter,
-        "urgent": bool(URGENT.search(text or "")),
-        "high_value": bool(HIGH_VALUE.search(text or "")),
+        "urgent": _any(s.urgent_keywords, text),
+        "high_value": _any(s.high_value_keywords, text),
     }
