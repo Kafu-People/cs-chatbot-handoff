@@ -41,6 +41,25 @@ body {
   box-shadow: 0 0 0 3px rgba(74,222,128,.3); animation: pulse 2s infinite; }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
 
+.menu { margin-left: auto; position: relative; z-index: 2; }
+.menu-btn {
+  width: 36px; height: 36px; border: 0; border-radius: 11px; cursor: pointer;
+  background: rgba(255,255,255,.18); color: #fff; font-size: 17px; line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); transition: background .15s;
+}
+.menu-btn:hover { background: rgba(255,255,255,.3); }
+.menu-list {
+  position: absolute; right: 0; top: 44px; min-width: 188px; background: #fff;
+  border-radius: 14px; padding: 7px; box-shadow: 0 20px 44px -16px rgba(0,0,0,.45);
+  border: 1px solid #eaecf5; display: flex; flex-direction: column;
+  animation: pop .2s ease both;
+}
+.menu-list a {
+  display: block; padding: 9px 12px; border-radius: 9px; color: #0f172a;
+  text-decoration: none; font-size: 14px; font-weight: 500;
+}
+.menu-list a:hover { background: #f3f1fb; color: var(--brand); }
+
 .log {
   flex: 1; padding: 18px; overflow: auto; display: flex; flex-direction: column; gap: 12px;
   background: #f7f8fc;
