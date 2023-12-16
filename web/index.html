@@ -14,6 +14,15 @@
         <strong>Legal Intake Assistant</strong>
         <span class="status" id="status"><i></i>online</span>
       </div>
+      <div class="menu">
+        <button type="button" id="menuBtn" class="menu-btn" aria-label="Menu" aria-haspopup="true" aria-expanded="false">☰</button>
+        <div class="menu-list" id="menuList" hidden>
+          <a href="home.html">🏠 Home</a>
+          <a href="operator.html">📋 Operator Queue</a>
+          <a href="dashboard.html">📊 Dashboard</a>
+          <a href="settings.html">⚙️ Settings</a>
+        </div>
+      </div>
     </div>
     <div class="log" id="log"></div>
     <div class="handoff" id="handoff" hidden>
@@ -24,6 +33,23 @@
       <button type="submit" aria-label="Send">➤</button>
     </form>
   </div>
+  <script>
+    // Header dropdown menu (navigate to operator pages while chatting).
+    (function () {
+      const btn = document.getElementById("menuBtn");
+      const list = document.getElementById("menuList");
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = list.hidden;
+        list.hidden = !open;
+        btn.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", () => {
+        list.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+      });
+    })();
+  </script>
   <script src="chat.js"></script>
 </body>
 </html>

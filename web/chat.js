@@ -35,4 +35,4 @@ document.getElementById("composer").addEventListener("submit", (e) => {
 });
 
 // greet on load
-bubble("Hi! I can help start your case. What's your full name?", "bot");
+bubble("Hello, I'm an attorney with the firm. I can answer your legal questions — to start, may I have your full name?", "bot");
