@@ -40,9 +40,6 @@ CREATE TABLE IF NOT EXISTS settings (
 );
 """
 
-_initialized = False
-
-
 def _ensure_dir():
     d = os.path.dirname(os.path.abspath(_DB_PATH))
     os.makedirs(d, exist_ok=True)
@@ -57,17 +54,20 @@ def _migrate(conn):
 
 @contextmanager
 def connect():
-    """Yield a connection with row access by name; commits on success."""
-    global _initialized
+    """Yield a connection with row access by name; commits on success.
+
+    Schema creation runs on every connection. It's all CREATE TABLE IF NOT
+    EXISTS plus an idempotent column check, so it's cheap and — importantly —
+    self-healing: if the DB file is reset or recreated underneath a running
+    process, the next connection re-creates the tables instead of failing.
+    """
     _ensure_dir()
     conn = sqlite3.connect(_DB_PATH, timeout=10)
     conn.row_factory = sqlite3.Row
     try:
         conn.execute("PRAGMA journal_mode=WAL")
-        if not _initialized:
-            conn.executescript(_SCHEMA)
-            _migrate(conn)
-            _initialized = True
+        conn.executescript(_SCHEMA)
+        _migrate(conn)
         yield conn
         conn.commit()
     finally:
