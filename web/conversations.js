@@ -46,10 +46,21 @@ function convoRow(c) {
         <div style="text-align:right">
           <span class="tag">${CATEGORY_ICON[c.category] || "💬"} ${esc(c.category)}</span>
           ${badges.join("")}
+          <button class="ghost" data-del="${esc(c.session_id)}" title="Delete conversation">Delete</button>
           <div class="muted">${c.messages} msgs · ${new Date(c.updated_at).toLocaleString()}</div>
         </div>
       </div>
     </div>`;
+}
+
+async function remove(sessionId) {
+  if (!confirm("Delete this conversation? This can't be undone.")) return;
+  try {
+    await api(`/conversations/${encodeURIComponent(sessionId)}`, { method: "DELETE" });
+    load();
+  } catch (e) {
+    alert("Could not delete: " + e.message);
+  }
 }
 
 async function load() {
@@ -84,6 +95,8 @@ async function load() {
     b.addEventListener("click", () => { active = b.dataset.cat; load(); }));
   document.querySelectorAll("[data-id]").forEach((r) =>
     r.addEventListener("click", () => toggle(r.closest(".case"), r.dataset.id)));
+  document.querySelectorAll("[data-del]").forEach((b) =>
+    b.addEventListener("click", (e) => { e.stopPropagation(); remove(b.dataset.del); }));
 }
 
 load();
