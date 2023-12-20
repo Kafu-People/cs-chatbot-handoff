@@ -89,6 +89,13 @@ def list_conversations(category: str | None = None) -> list:
     return [_summary(r) for r in rows]
 
 
+def delete(session_id: str) -> bool:
+    """Delete a saved conversation. Returns True if a row was removed."""
+    with connect() as c:
+        cur = c.execute("DELETE FROM sessions WHERE session_id = ?", (session_id,))
+        return cur.rowcount > 0
+
+
 def category_counts() -> dict:
     """How many saved conversations fall under each category."""
     with connect() as c:

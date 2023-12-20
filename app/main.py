@@ -128,6 +128,13 @@ def conversation_detail(session_id: str):
     }
 
 
+@app.delete("/conversations/{session_id}", dependencies=[Depends(require_operator)])
+def conversation_delete(session_id: str):
+    if not store.delete(session_id):
+        raise HTTPException(status_code=404, detail="conversation not found")
+    return {"ok": True}
+
+
 # ---- Dashboard + settings (protected) -------------------------------------
 
 @app.get("/stats", dependencies=[Depends(require_operator)])

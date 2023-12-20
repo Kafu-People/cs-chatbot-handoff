@@ -172,6 +172,17 @@ def test_conversations_saved_and_categorized():
     assert client.get("/conversations/nope").status_code == 404
 
 
+def test_delete_conversation():
+    _intake("conv-del", matter="question about my visa")
+    assert any(c["session_id"] == "conv-del" for c in client.get("/conversations").json())
+
+    assert client.delete("/conversations/conv-del").json()["ok"] is True
+    # Gone from the list and detail; deleting again 404s.
+    assert all(c["session_id"] != "conv-del" for c in client.get("/conversations").json())
+    assert client.get("/conversations/conv-del").status_code == 404
+    assert client.delete("/conversations/conv-del").status_code == 404
+
+
 def test_stats_shape():
     s = "sess-stats"
     _intake(s)
